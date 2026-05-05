@@ -1,7 +1,7 @@
 resource "aws_ssm_maintenance_window_target" "windows_instances_sunday" {
   count = var.enable_powerbi_gateway && var.powerbi_gateway_instance_count >= 1 ? 1 : 0
 
-  description   = "Windows Server 2022 Sunday Maintenance Window Target "
+  description   = "Windows Server 2025 Sunday Maintenance Window Target "
   window_id     = aws_ssm_maintenance_window.patch_window_sunday[0].id
   resource_type = "INSTANCE"
   name          = "${local.csi}-maintenance-window-target-sun"
@@ -15,7 +15,7 @@ resource "aws_ssm_maintenance_window_target" "windows_instances_sunday" {
 resource "aws_ssm_maintenance_window_target" "windows_instances_wednesday" {
   count = var.enable_powerbi_gateway && var.powerbi_gateway_instance_count >= 2 ? 1 : 0
 
-  description   = "Windows Server 2022 Wednesday Maintenance Window Target"
+  description   = "Windows Server 2025 Wednesday Maintenance Window Target"
   window_id     = aws_ssm_maintenance_window.patch_window_wednesday[0].id
   resource_type = "INSTANCE"
   name          = "${local.csi}-maintenance-window-target-wed"

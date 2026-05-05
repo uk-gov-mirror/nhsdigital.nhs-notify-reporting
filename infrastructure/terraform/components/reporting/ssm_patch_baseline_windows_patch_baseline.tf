@@ -2,12 +2,12 @@ resource "aws_ssm_patch_baseline" "windows_patch_baseline" {
   count = var.enable_powerbi_gateway ? 1 : 0
 
   name             = "${local.csi}-windows-patch-baseline"
-  description      = "Windows Server 2022 Patch Baseline"
+  description      = "Windows Server 2025 Patch Baseline"
   operating_system = "WINDOWS"
   approval_rule {
     patch_filter {
       key    = "PRODUCT"
-      values = ["WindowsServer2022"]
+      values = ["WindowsServer2025"]
     }
     patch_filter {
       key    = "CLASSIFICATION"

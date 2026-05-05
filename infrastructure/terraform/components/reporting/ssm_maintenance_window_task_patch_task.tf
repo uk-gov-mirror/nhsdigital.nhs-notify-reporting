@@ -1,7 +1,7 @@
 resource "aws_ssm_maintenance_window_task" "patch_task_sunday" {
   count = var.enable_powerbi_gateway ? 1 : 0
 
-  description = "Windows Server 2022 Sunday Patch Task"
+  description = "Windows Server 2025 Sunday Patch Task"
   window_id   = aws_ssm_maintenance_window.patch_window_sunday[0].id
   task_arn    = "AWS-RunPatchBaseline"
   task_type   = "RUN_COMMAND"
@@ -33,7 +33,7 @@ resource "aws_ssm_maintenance_window_task" "patch_task_sunday" {
 resource "aws_ssm_maintenance_window_task" "patch_task_wednesday" {
   count = var.enable_powerbi_gateway && var.powerbi_gateway_instance_count >= 2 ? 1 : 0
 
-  description = "Windows Server 2022 Wednesday Patch Task"
+  description = "Windows Server 2025 Wednesday Patch Task"
   window_id   = aws_ssm_maintenance_window.patch_window_wednesday[0].id
   task_arn    = "AWS-RunPatchBaseline"
   task_type   = "RUN_COMMAND"
